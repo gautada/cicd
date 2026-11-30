@@ -18,6 +18,12 @@ repos:
         name: ShellCheck Linter
         entry: shellcheck
         language: system
+      - id: shellcheck
+        name: ShellCheck s6 services
+        entry: shellcheck
+        language: system
+        files: 'etc/services\.d/.+/(run|finish)$'
+        types: [file]
 
   # ********************************** PYTHON
   - repo: https://github.com/astral-sh/ruff-pre-commit
