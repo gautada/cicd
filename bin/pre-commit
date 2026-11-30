@@ -521,6 +521,7 @@ if [[ "${lint_status}" -ne 0 ]]; then
   echo
   echo "==> One or more checks failed. Formatter hints for failed hooks:"
   print_formatter_hint "ShellCheck Linter" FORMATTER_HINTS_SHELLCHECK "${lint_output}"
+  print_formatter_hint "ShellCheck s6 services" FORMATTER_HINTS_SHELLCHECK "${lint_output}"
   print_formatter_hint "ruff-check" FORMATTER_HINTS_RUFF_CHECK "${lint_output}"
   print_formatter_hint "ruff-format" FORMATTER_HINTS_RUFF_FORMAT "${lint_output}"
   print_formatter_hint "MarkdownLint" FORMATTER_HINTS_MARKDOWNLINT "${lint_output}"
