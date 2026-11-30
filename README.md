@@ -346,7 +346,10 @@ lists them. Always inspect `git status` before committing.
 
 ## Known limitations
 
-- Docker Hub cleanup uses Docker Hub's API and is not registry-neutral.
+- Registry tag cleanup (`ci-registry-clean.yaml`) currently supports
+  **docker.io only**. It uses Docker Hub's proprietary API for
+  authentication, tag listing, and deletion. Support for other registries
+  (GHCR, ECR, etc.) is planned but not yet implemented.
 - GitHub-hosted runner images and the unpinned Semgrep container image can
   change upstream. Consumers with strict supply-chain requirements should pin
   all action SHAs and a reviewed Semgrep image digest.
