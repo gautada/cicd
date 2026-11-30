@@ -24,6 +24,14 @@ on:
         description: Refuse to overwrite an existing version tag with different content
         type: boolean
         default: false
+      registry_cleanup:
+        description: Run registry tag cleanup after release on main
+        type: boolean
+        default: true
+      registry_cleanup_keep:
+        description: Commit build tags retained per architecture
+        type: number
+        default: 10
     secrets:
       DOCKERIO_REGISTRY:
         required: false
@@ -160,3 +168,20 @@ jobs:
       - uses: gautada/cicd/.github/actions/cut-github-release@main  # nosemgrep
         with:
           tag: ${{ steps.tag.outputs.tag }}
+
+  clean-registry:
+    name: Clean stale registry tags
+    if: >-
+      inputs.registry_cleanup &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'push'
+    needs: release
+    uses: ./.github/workflows/ci-registry-clean.yaml
+    with:
+      registry_name: ${{ inputs.registry_name }}
+      environment_name: ${{ inputs.environment_name }}
+      dry_run: false
+      keep_per_architecture: ${{ inputs.registry_cleanup_keep }}
+    secrets:
+      REGISTRY_USERNAME: ${{ secrets.DOCKERIO_REGISTRY }}
+      REGISTRY_TOKEN: ${{ secrets.DOCKERIO_TOKEN }}
