@@ -14,7 +14,10 @@ permissions:
   security-events: write
 
 concurrency:
-  group: container-harness-${{ github.ref }}
+  # Key on event name + PR number (falls back to ref for push/dispatch) so that
+  # a pull_request/closed run after merge does not cancel the push run on the
+  # same base branch.
+  group: container-harness-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
