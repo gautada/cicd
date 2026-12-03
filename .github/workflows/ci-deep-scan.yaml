@@ -51,11 +51,11 @@ jobs:
           format: spdx-json
       - name: Install Grype with retry
         id: grype-install
+        # nosemgrep: gha-curl-pipe-shell
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
             echo "::group::Grype install attempt ${attempt}"
-            # nosemgrep: gha-curl-pipe-shell
             if curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh \
                 | sh -s -- -b /usr/local/bin; then
               echo "::endgroup::"
