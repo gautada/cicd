@@ -1,0 +1,6 @@
+ignore:
+  - vulnerability: GHSA-r79c-pqj3-577x
+    reason: >-
+      Super-linter command injection via crafted filenames is not exploitable
+      in this CI/CD-only repo — filenames are controlled by trusted committers.
+      Tracked for v9 upgrade when npm/pre-commit compatibility is resolved.
